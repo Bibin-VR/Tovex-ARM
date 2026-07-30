@@ -4,51 +4,50 @@
 
 **Operations, engineered.**
 
-Industrial data-logger platform for Mitsubishi PLC lines.
+A fully configurable industrial data-logger platform for Raspberry Pi + Mitsubishi PLC lines.
 
 </div>
 
 ---
 
-Tovex-ARM turns a Raspberry Pi into the data spine of a production line. It reads
-every item off a Mitsubishi PLC over SLMP, builds the batch report, delivers it to
-the office, and shows the line live on a shop-floor screen — all configured from a
-single console, with nothing to edit by hand.
+Tovex-ARM turns a Raspberry Pi into the data spine of a production line. It reads every
+item off a Mitsubishi PLC over SLMP, builds the batch report, delivers it to the office,
+and shows the line live on a shop-floor screen — with every field configurable from one
+browser-based console, nothing to edit by hand.
 
-## What it does
+## What's configurable, all from the GUI
 
-**Reads the PLC.** Polls the machine's trigger bits in real time and decodes each
-item — weights, counts, statuses, barcodes — directly from the D-registers.
+| Area | You control |
+|---|---|
+| **PDF format** | Company, address, report title, footers, columns, statistics |
+| **PLC connection** | IP, port, comm type, plus the dedicated static IP for the PLC subnet |
+| **Registers** | Every field's device, word count, and format; report columns; the fresh-start bit |
+| **WiFi / internet** | Scan, pick, connect — for report delivery and updates |
+| **SMB delivery** | Windows share host, share name, and credentials |
+| **Test run** | End-to-end proof: connect → acquire → build a PDF → deliver, showing the acquired values |
+| **Real-time kernel** | PREEMPT_RT install and CPU isolation — opt-in, no forced reboot |
+| **Updates** | A safe `apt` upgrade that waits out package locks and holds the real-time kernel, so an update can't break a running line |
+| **Recheck & summary** | Re-verify every setting and print a status summary |
 
-**Builds the report.** Every batch becomes a production PDF with your company
-header, your columns, and your summary statistics. Delivery to a Windows share is
-automatic, and queued safely if the office PC is offline — so a report is never
-lost and never sent twice.
-
-**Shows the line.** A full-screen kiosk terminal for the shop floor: live values,
-the register map decoding in real time, and running pass/reject counts.
-
-**Configures itself.** One console covers the whole machine — PLC address, register
-map, report layout, networking, delivery, real-time kernel, and boot priorities.
-Change a value in one place and the entire system follows.
+Every setting lives in one config file — the single source of truth. The GUI edits it,
+the background managers act on it, and the PLC reader and report renderer read from it.
 
 ## Built for the factory floor
 
 | | |
 |---|---|
-| **Real-time** | PREEMPT_RT kernel. The collector runs at real-time priority on its own isolated CPU core and is protected from the OOM killer, so nothing on the box can starve data collection. |
-| **Unattended** | Designed to run for months: self-healing services, power-cut recovery, store-and-forward delivery, and durable journals. |
-| **Deterministic** | The PLC segment is a dead-end network that can never hijack the machine's default route. |
-| **Safe to update** | System upgrades wait out package locks and pin the real-time kernel, so an update cannot break a running line. |
-| **Locked down** | The settings console is password-protected. The read-only kiosk display is not, so an unattended screen never sits at a login box. |
+| **Real-time** | PREEMPT_RT kernel; the collector runs at real-time priority on its own isolated CPU core, protected from the OOM killer — nothing on the box can starve data collection |
+| **Unattended** | Designed to run for months. Self-healing services, power-cut recovery, store-and-forward delivery, durable journals |
+| **Deterministic** | The PLC segment is a dead-end network that can never hijack the machine's default route |
+| **Safe to update** | System upgrades wait out package locks and pin the real-time kernel, so an update can't break a running line |
+| **Locked down** | The settings console is password-protected; the read-only kiosk display is not, so an unattended screen never sits at a login box |
 
 ## Status
 
 In production at **Sai Samarth Engineering, Goa**, on check-weigher and VTD lines.
 
-Successor to the earlier `plc-checkweigher` system, generalized so that every field
-— registers, report columns, headers, network, priorities — is configurable rather
-than compiled in.
+Successor to the earlier `plc-checkweigher` system — same proven PLC and reporting core,
+now generic and configurable rather than compiled in.
 
 ---
 
